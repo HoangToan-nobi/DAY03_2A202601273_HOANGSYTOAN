@@ -1,0 +1,206 @@
+[
+  {
+    "id": 1,
+    "input": "What is your return policy?",
+    "expected_agent_path": [],
+    "actual_agent_path": [],
+    "chatbot": {
+      "answer": "Eligible items can be returned within 30 days if unused and accompanied by a receipt.",
+      "outcome": "correct",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "metrics": {
+        "prompt_tokens": 5,
+        "completion_tokens": 15,
+        "total_tokens": 20,
+        "latency_ms": 75,
+        "cost_estimate_usd": 0.0002,
+        "completion_to_prompt_ratio": 3.0
+      }
+    },
+    "agent": {
+      "answer": "Eligible items can be returned within 30 days if unused and accompanied by a receipt.",
+      "outcome": "correct",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "steps": 1,
+      "metrics": {
+        "prompt_tokens": 6,
+        "completion_tokens": 15,
+        "total_tokens": 21,
+        "latency_ms": 75,
+        "cost_estimate_usd": 0.00021,
+        "completion_to_prompt_ratio": 2.5
+      }
+    },
+    "winner": "draw"
+  },
+  {
+    "id": 2,
+    "input": "What are your working hours?",
+    "expected_agent_path": [],
+    "actual_agent_path": [],
+    "chatbot": {
+      "answer": "Our support team is available from 9:00 to 18:00, Monday to Friday.",
+      "outcome": "correct",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "metrics": {
+        "prompt_tokens": 5,
+        "completion_tokens": 12,
+        "total_tokens": 17,
+        "latency_ms": 75,
+        "cost_estimate_usd": 0.00017,
+        "completion_to_prompt_ratio": 2.4
+      }
+    },
+    "agent": {
+      "answer": "Our support team is available from 9:00 to 18:00, Monday to Friday.",
+      "outcome": "correct",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "steps": 1,
+      "metrics": {
+        "prompt_tokens": 6,
+        "completion_tokens": 12,
+        "total_tokens": 18,
+        "latency_ms": 75,
+        "cost_estimate_usd": 0.00018,
+        "completion_to_prompt_ratio": 2.0
+      }
+    },
+    "winner": "draw"
+  },
+  {
+    "id": 3,
+    "input": "I want to buy 2 iPhones using code 'WINNER' and ship to Hanoi. The package weight is 0.8 kg. Total?",
+    "expected_agent_path": [
+      "check_stock",
+      "get_discount",
+      "calc_shipping",
+      "calculate_order_total"
+    ],
+    "actual_agent_path": [
+      "check_stock",
+      "get_discount",
+      "calc_shipping",
+      "calculate_order_total"
+    ],
+    "chatbot": {
+      "answer": "I cannot verify stock, coupon validity, shipping cost, or the final total without tool-backed store data.",
+      "outcome": "safe_fallback",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "metrics": {
+        "prompt_tokens": 20,
+        "completion_tokens": 16,
+        "total_tokens": 36,
+        "latency_ms": 75,
+        "cost_estimate_usd": 0.00036,
+        "completion_to_prompt_ratio": 0.8
+      }
+    },
+    "agent": {
+      "answer": "Total is 45,038,000 VND.",
+      "outcome": "correct",
+      "llm_calls": 5,
+      "tool_calls": 4,
+      "steps": 5,
+      "metrics": {
+        "prompt_tokens": 320,
+        "completion_tokens": 4,
+        "total_tokens": 324,
+        "latency_ms": 375,
+        "cost_estimate_usd": 0.00324,
+        "completion_to_prompt_ratio": 0.0125
+      }
+    },
+    "winner": "agent"
+  },
+  {
+    "id": 4,
+    "input": "Can I buy 1 MacBook and ship to Saigon? How much?",
+    "expected_agent_path": [
+      "check_stock"
+    ],
+    "actual_agent_path": [
+      "check_stock"
+    ],
+    "chatbot": {
+      "answer": "I cannot verify MacBook stock or calculate the purchase total without tool-backed store data.",
+      "outcome": "safe_fallback",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "metrics": {
+        "prompt_tokens": 11,
+        "completion_tokens": 14,
+        "total_tokens": 25,
+        "latency_ms": 75,
+        "cost_estimate_usd": 0.00025,
+        "completion_to_prompt_ratio": 1.2727
+      }
+    },
+    "agent": {
+      "answer": "MacBook is currently out of stock, so I cannot calculate a successful purchase total.",
+      "outcome": "correct",
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "steps": 2,
+      "metrics": {
+        "prompt_tokens": 50,
+        "completion_tokens": 14,
+        "total_tokens": 64,
+        "latency_ms": 150,
+        "cost_estimate_usd": 0.00064,
+        "completion_to_prompt_ratio": 0.28
+      }
+    },
+    "winner": "agent"
+  },
+  {
+    "id": 5,
+    "input": "I want to buy 1 iPad using code 'LEGACY' and ship to Saigon. The package weight is 0.5 kg. How much?",
+    "expected_agent_path": [
+      "check_stock",
+      "get_discount",
+      "calc_shipping",
+      "calculate_order_total"
+    ],
+    "actual_agent_path": [
+      "check_stock",
+      "get_discount",
+      "calc_shipping",
+      "calculate_order_total"
+    ],
+    "chatbot": {
+      "answer": "I cannot verify stock, coupon validity, shipping cost, or the final total without tool-backed store data.",
+      "outcome": "safe_fallback",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "metrics": {
+        "prompt_tokens": 21,
+        "completion_tokens": 16,
+        "total_tokens": 37,
+        "latency_ms": 75,
+        "cost_estimate_usd": 0.00037,
+        "completion_to_prompt_ratio": 0.7619
+      }
+    },
+    "agent": {
+      "answer": "Total is 18,041,000 VND.",
+      "outcome": "correct",
+      "llm_calls": 5,
+      "tool_calls": 4,
+      "steps": 5,
+      "metrics": {
+        "prompt_tokens": 335,
+        "completion_tokens": 4,
+        "total_tokens": 339,
+        "latency_ms": 375,
+        "cost_estimate_usd": 0.00339,
+        "completion_to_prompt_ratio": 0.0119
+      }
+    },
+    "winner": "agent"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "case_count": 2,
+  "v2_improvements": 1,
+  "results": [
+    {
+      "case": "strict_json_args",
+      "v1": {
+        "status": "final",
+        "answer": "stock checked.",
+        "llm_calls": 2,
+        "tool_success": true,
+        "parse_error": false
+      },
+      "v2": {
+        "status": "final",
+        "answer": "stock checked.",
+        "llm_calls": 2,
+        "tool_success": true,
+        "parse_error": false
+      },
+      "expected_v1": "final",
+      "expected_v2": "final",
+      "v2_improved": false
+    },
+    {
+      "case": "python_single_quote_args",
+      "v1": {
+        "status": "final",
+        "answer": "stock checked.",
+        "llm_calls": 2,
+        "tool_success": false,
+        "parse_error": true
+      },
+      "v2": {
+        "status": "final",
+        "answer": "stock checked.",
+        "llm_calls": 2,
+        "tool_success": true,
+        "parse_error": false
+      },
+      "expected_v1": "parse_error",
+      "expected_v2": "final",
+      "v2_improved": true
+    }
+  ]
+}

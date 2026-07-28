@@ -1,0 +1,34 @@
+{
+  "trace_id": "failed_trace_v1_malformed_args",
+  "agent_version": "v1",
+  "sanitized": true,
+  "user_input": "Can I buy an iPhone?",
+  "expected_path": [
+    "check_stock"
+  ],
+  "actual_path": [],
+  "steps": [
+    {
+      "step": 1,
+      "llm_output": "Thought: Need stock.\nAction: check_stock({'item_name': 'iPhone'})",
+      "parsed_action": null,
+      "observation": {
+        "ok": false,
+        "error": "parse_error",
+        "message": "LLM output did not contain a valid Action or Final Answer."
+      }
+    }
+  ],
+  "final_status": "safe_fallback",
+  "final_answer": "I could not complete the task safely within the step limit.",
+  "rca": {
+    "first_divergence": "Step 1 parser failed before tool execution.",
+    "error_class": "Parser",
+    "root_cause": "V1 only accepted strict JSON arguments, but the LLM emitted a Python-style dict with single quotes.",
+    "smallest_fix": "Add a V2 parser fallback that safely parses dict literals after JSON parsing fails."
+  },
+  "metric": {
+    "v1_recovery_success": 0,
+    "tool_calls_completed": 0
+  }
+}

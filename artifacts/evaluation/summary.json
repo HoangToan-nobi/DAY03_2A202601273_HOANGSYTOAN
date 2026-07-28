@@ -1,0 +1,18 @@
+{
+  "case_count": 5,
+  "agent_success_rate": 1.0,
+  "chatbot_success_rate": 0.4,
+  "chatbot_safe_fallback_rate": 0.6,
+  "average_agent_steps": 2.8,
+  "average_agent_tool_calls": 1.8,
+  "agent_wins": 3,
+  "draws": 2,
+  "monitoring": {
+    "agent_total_tokens": 766,
+    "chatbot_total_tokens": 135,
+    "agent_total_cost_estimate_usd": 0.00766,
+    "chatbot_total_cost_estimate_usd": 0.00135,
+    "average_agent_latency_ms": 210.0,
+    "average_chatbot_latency_ms": 75.0
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "trace_id": "recovered_trace_v2_malformed_args",
+  "agent_version": "v2",
+  "sanitized": true,
+  "user_input": "Can I buy an iPhone?",
+  "expected_path": [
+    "check_stock"
+  ],
+  "actual_path": [
+    "check_stock"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "llm_output": "Thought: Need stock.\nAction: check_stock({'item_name': 'iPhone'})",
+      "parsed_action": {
+        "tool_name": "check_stock",
+        "args": {
+          "item_name": "iPhone"
+        }
+      },
+      "observation": {
+        "ok": true,
+        "data": {
+          "item_name": "iPhone",
+          "price": 25000000,
+          "stock": 15,
+          "status": "in_stock",
+          "weight_kg": 0.4
+        }
+      }
+    },
+    {
+      "step": 2,
+      "llm_output": "Thought: I have stock evidence.\nFinal Answer: iPhone is in stock with 15 units.",
+      "final_answer": "iPhone is in stock with 15 units."
+    }
+  ],
+  "final_status": "final",
+  "final_answer": "iPhone is in stock with 15 units.",
+  "rca": {
+    "first_divergence": "No divergence after V2 parser recovery.",
+    "error_class": "Parser",
+    "root_cause": "Same malformed args as V1 trace, recovered by V2 parser fallback.",
+    "smallest_fix": "Use strict JSON first, then safe literal parsing for dict-shaped arguments."
+  },
+  "metric": {
+    "v2_recovery_success": 1,
+    "tool_calls_completed": 1
+  }
+}
